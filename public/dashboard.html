@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Dashboard</h1>
+    <div id="display">...Loading</div>
+    <button onclick="signUserOut()">Sign Out</button>
+    
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCphV4Ot0ujTEaLZFwIE1kkDQt8E__emvI",
+            authDomain: "opay-clone-2025-8098d.firebaseapp.com",
+            projectId: "opay-clone-2025-8098d",
+            storageBucket: "opay-clone-2025-8098d.firebasestorage.app",
+            messagingSenderId: "942894740818",
+            appId: "1:942894740818:web:d2a0d48a27e5826e1ab68b"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+
+        // Initialize Firebase Authentication and get a reference to the service
+        const auth = getAuth(app);
+
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log(user);
+                display.innerHTML = `<p>${user.displayName}</p>
+                                  <p>${user.email}</p>
+                                  <img src="https://lh3.googleusercontent.com/a/ACg8ocLS5tnDJ8FizK1npKUMPYj4C1Xc65G1ZN9avQNPJDmgszhVOQ=s96-c" alt="">`
+            } else {
+                window.location.href= 'index.html';
+            }
+        })
+
+        const signUserOut = () =>{
+            signOut(auth).then(()=>{
+                console.log('User Signed In');
+            }).catch((error) => {
+                console.log(error);
+                
+            })
+        }
+        window.signUserOut = signUserOut
+
+    </script>
+
+</body>
+
+</html>

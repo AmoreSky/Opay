@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1>Firebase Authentication</h1>
+  <input type="text" id="email" placeholder="Email"> <br>
+  <input type="password" id="password" placeholder="Password">
+  <button id="signInBtn" onclick="signIn()">Sign In</button>
+  <button id="loginBtn" onclick="signGoogle()">Login with Google</button>
+  <button id="loginBtn" onclick="signGithub()">Login with GitHub</button>
+
+
+
+
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, GithubAuthProvider, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCphV4Ot0ujTEaLZFwIE1kkDQt8E__emvI",
+      authDomain: "opay-clone-2025-8098d.firebaseapp.com",
+      projectId: "opay-clone-2025-8098d",
+      storageBucket: "opay-clone-2025-8098d.firebasestorage.app",
+      messagingSenderId: "942894740818",
+      appId: "1:942894740818:web:d2a0d48a27e5826e1ab68b"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    // Initialize Firebase Authentication and get a reference to the service
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    const githubProvider = new GithubAuthProvider();
+
+    const signGoogle = () => {
+      signInWithPopup(auth, googleProvider)
+        .then((result) => {
+          const user = result.user;
+          console.log(user);
+          setTimeout(() => {
+            user ? window.location.href = 'dashboard.html' : window.location.href = 'index.html'
+          }, 1500)
+
+        }).catch((error) => {
+          // Handle Errors here.
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          console.log(errorCode);
+          console.log(errorMessage);
+        })
+    }
+    window.signGoogle = signGoogle
+
+    const signGithub = () => {
+      signInWithPopup(auth, githubProvider)
+        .then((result) => {
+          const credential = GithubAuthProvider.credentialFromResult(result);
+          if (credential) {
+            const token = credential.accessToken;
+          }
+          const user = result.user;
+          console.log(user);
+          setTimeout(() => {
+            user ? window.location.href = 'dashboard.html' : window.location.href = 'index.html'
+          }, 1500)
+        }).catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          console.log(errorCode);
+          console.log(errorMessage);
+        })
+    }
+    window.signGithub = signGithub
+
+    const signIn = () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          // Signed up 
+          const user = userCredential.user;
+          console.log(user);
+          
+          // ...
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          console.log(errorCode);
+          console.log(errorMessage);
+          
+          // ..
+        });
+    }
+    window.signIn = signIn
+  </script>
+</body>
+
+</html>
